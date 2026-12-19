@@ -17,11 +17,6 @@ data class UltronAiResult(
     val reply: String
 )
 
-/**
- * Gemini 2.5 Flash + Live Google Search Grounding!
- * Gives Ultron real-time world knowledge (live cricket scores, news, weather,
- * prices, science, history, tech) AND smart phone-control reasoning.
- */
 object GeminiBrain {
 
     private const val MODEL = "gemini-2.5-flash"
@@ -60,7 +55,6 @@ User asked: $userQuery
                         })
                     })
                 })
-                // Enables LIVE real-time Google Search grounding!
                 put("tools", JSONArray().apply {
                     put(JSONObject().put("google_search", JSONObject()))
                 })
@@ -105,14 +99,14 @@ User asked: $userQuery
     }
 
     private fun parseTaggedResponse(raw: String): UltronAiResult {
-        val actionRegex = Regex("^\[ACTION:([^|\]]+)(?:\|([^|\]]*))?(?:\|([^\]]*))?\]\s*")
+        val actionRegex = Regex("""^\[ACTION:([^|\]]+)(?:\|([^|\]]*))?(?:\|([^\]]*))?\]\s*""")
         val match = actionRegex.find(raw)
         val action = match?.groupValues?.getOrNull(1)?.trim().orEmpty().ifEmpty { "chat" }
         val target = match?.groupValues?.getOrNull(2)?.trim().orEmpty()
         val extra = match?.groupValues?.getOrNull(3)?.trim().orEmpty()
         val spokenReply = raw.replace(actionRegex, "")
             .replace(Regex("[*_#`]+"), "")
-            .replace(Regex("\s+"), " ")
+            .replace(Regex("""\s+"""), " ")
             .trim()
             .ifEmpty { "Done." }
 

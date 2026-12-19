@@ -11,33 +11,22 @@ import java.net.URL
 import java.net.URLEncoder
 import java.util.Locale
 
-/**
- * Zero-API-Key Live World Knowledge Engine:
- * 1) Live Weather (wttr.in)
- * 2) Live Breaking News Headlines (Google News RSS)
- * 3) Instant World GK & Encyclopedia (DuckDuckGo Instant Answer + Wikipedia Live API)
- */
 object WorldKnowledgeEngine {
 
     suspend fun answerLive(query: String): String? = withContext(Dispatchers.IO) {
         val clean = query.trim()
         val lower = clean.lowercase(Locale.ROOT)
 
-        // 1. Live Weather Check
         if (lower.contains("weather") || lower.contains("mausam") || lower.contains("temperature") || lower.contains("taapman")) {
             val city = extractCity(clean)
             fetchLiveWeather(city)?.let { return@withContext it }
         }
 
-        // 2. Live Breaking News Headlines
         if (lower.contains("news") || lower.contains("khabar") || lower.contains("samachar") || lower.contains("headlines")) {
             fetchLiveNews(clean)?.let { return@withContext it }
         }
 
-        // 3. DuckDuckGo Instant Answer (fast factual GK, math, definitions)
         fetchDuckDuckGo(clean)?.let { return@withContext it }
-
-        // 4. Wikipedia Live Search + Summary (millions of world topics)
         fetchWikipediaSummary(clean)?.let { return@withContext it }
 
         null
@@ -45,8 +34,8 @@ object WorldKnowledgeEngine {
 
     private fun extractCity(query: String): String {
         val stripped = query.lowercase(Locale.ROOT)
-            .replace(Regex("\b(aaj|today|ka|ki|ke|mein|in|of|what|is|the|weather|mausam|temperature|taapman|batao|kya|hai|kaisa)\b"), " ")
-            .replace(Regex("\s+"), " ")
+            .replace(Regex("""\b(aaj|today|ka|ki|ke|mein|in|of|what|is|the|weather|mausam|temperature|taapman|batao|kya|hai|kaisa)\b"""), " ")
+            .replace(Regex("""\s+"""), " ")
             .trim()
         return if (stripped.length >= 2) stripped else ""
     }
@@ -78,8 +67,8 @@ object WorldKnowledgeEngine {
         return try {
             val lower = query.lowercase(Locale.ROOT)
             val topic = lower
-                .replace(Regex("\b(aaj|ki|ke|ka|live|latest|breaking|today|news|khabar|samachar|headlines|batao|sunao)\b"), " ")
-                .replace(Regex("\s+"), " ")
+                .replace(Regex("""\b(aaj|ki|ke|ka|live|latest|breaking|today|news|khabar|samachar|headlines|batao|sunao)\b"""), " ")
+                .replace(Regex("""\s+"""), " ")
                 .trim()
 
             val url = if (topic.length >= 3) {
@@ -89,9 +78,9 @@ object WorldKnowledgeEngine {
             }
 
             val xml = httpGet(url, 6000) ?: return null
-            val titles = Regex("<item>.*?<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", RegexOption.DOT_MATCHES_ALL)
+            val titles = Regex("""<item>.*?<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>""", RegexOption.DOT_MATCHES_ALL)
                 .findAll(xml)
-                .map { it.groupValues[1].replace("&amp;", "&").replace("&#39;", "'").replace("&quot;", """).trim() }
+                .map { it.groupValues[1].replace("&amp;", "&").replace("&#39;", "'").replace("&quot;", "\"").trim() }
                 .filter { it.isNotBlank() }
                 .take(3)
                 .toList()
@@ -150,14 +139,14 @@ object WorldKnowledgeEngine {
 
     private fun cleanQuestionForSearch(q: String): String {
         return q.replace(
-            Regex("(?i)\b(kaun hai|kya hai|kya hota hai|batao|mujhko batao|mujhe batao|who is|what is|tell me about|explain|meaning of)\b"),
+            Regex("""(?i)\b(kaun hai|kya hai|kya hota hai|batao|mujhko batao|mujhe batao|who is|what is|tell me about|explain|meaning of)\b"""),
             " "
-        ).replace(Regex("[?]+"), "").replace(Regex("\s+"), " ").trim()
+        ).replace(Regex("""[?]+"""), "").replace(Regex("""\s+"""), " ").trim()
     }
 
     private fun trimForVoice(text: String): String {
-        val clean = text.replace(Regex("\s+"), " ").trim()
-        val sentences = clean.split(Regex("(?<=[.!?])\s+"))
+        val clean = text.replace(Regex("""\s+"""), " ").trim()
+        val sentences = clean.split(Regex("""(?<=[.!?])\s+"""))
         val short = sentences.take(2).joinToString(" ")
         return if (short.length > 260) short.take(257) + "..." else short
     }

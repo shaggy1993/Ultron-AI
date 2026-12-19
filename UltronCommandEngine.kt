@@ -4,26 +4,20 @@ import android.content.Context
 import android.view.KeyEvent
 import java.util.Locale
 
-/**
- * Ultron v3 Unified Intelligence Router:
- * 1) Instant (<5ms) Offline Device & Accessibility Control
- * 2) Live Google Search Grounded Gemini 2.5 Flash (World GK + Real-Time Updates)
- * 3) Automatic Zero-API-Key Live Fallback (Weather + Google News RSS + DuckDuckGo + Wikipedia)
- */
 class UltronCommandEngine(private val context: Context) {
 
     val device = DeviceController(context)
 
     companion object {
         val WAKE_REGEX = Regex(
-            "(?:^|\s)(?:hey|ok|okay|hello|hi|oye)?\s*(?:ultron|altron|ultran|electron|old\s*tron|eltron)\b",
+            """(?:^|\s)(?:hey|ok|okay|hello|hi|oye)?\s*(?:ultron|altron|ultran|electron|old\s*tron|eltron)\b""",
             RegexOption.IGNORE_CASE
         )
 
         fun containsWakeWord(text: String): Boolean = WAKE_REGEX.containsMatchIn(text)
 
         fun stripWakeWord(text: String): String =
-            text.replace(WAKE_REGEX, " ").replace(Regex("\s+"), " ").trim()
+            text.replace(WAKE_REGEX, " ").replace(Regex("""\s+"""), " ").trim()
     }
 
     suspend fun execute(rawCommand: String, apiKey: String = ""): String {
@@ -33,7 +27,6 @@ class UltronCommandEngine(private val context: Context) {
         val lower = cmd.lowercase(Locale.ROOT)
         val acc = UltronAccessibilityService.instance
 
-        // 1. Instant Screen Navigation & Gestures
         when {
             matchesExactOrPhrase(lower, "home", "home jao", "home screen", "ghar jao") ->
                 return requireAcc(acc) { if (it.goHome()) "Home." else "Home fail." }
@@ -64,9 +57,8 @@ class UltronCommandEngine(private val context: Context) {
                 }
         }
 
-        // Click / Tap on visible UI button
-        val clickMatch = Regex("^(?:click|tap|press|dabao)\s+(.+)$").find(lower)
-            ?: Regex("^(.+?)\s+(?:pe click karo|par click karo|dabao|tap karo)$").find(lower)
+        val clickMatch = Regex("""^(?:click|tap|press|dabao)\s+(.+)$""").find(lower)
+            ?: Regex("""^(.+?)\s+(?:pe click karo|par click karo|dabao|tap karo)$""").find(lower)
         if (clickMatch != null) {
             val target = clickMatch.groupValues[1].trim()
             return requireAcc(acc) {
@@ -74,8 +66,7 @@ class UltronCommandEngine(private val context: Context) {
             }
         }
 
-        // Type text into focused input box
-        val typeMatch = Regex("^(?:type|likho|write)\s+(.+)$", RegexOption.IGNORE_CASE).find(cmd)
+        val typeMatch = Regex("""^(?:type|likho|write)\s+(.+)$""", RegexOption.IGNORE_CASE).find(cmd)
         if (typeMatch != null) {
             val textToType = typeMatch.groupValues[1].trim()
             return requireAcc(acc) {
@@ -83,7 +74,6 @@ class UltronCommandEngine(private val context: Context) {
             }
         }
 
-        // 2. Flashlight / Torch
         if (lower.contains("torch") || lower.contains("flashlight") || lower.contains("flash light")) {
             if (lower.contains("on") || lower.contains("chalu") || lower.contains("jala") || lower.contains("start")) {
                 return device.setFlashlight(true)
@@ -93,7 +83,6 @@ class UltronCommandEngine(private val context: Context) {
             }
         }
 
-        // 3. Volume, Ringer & Media
         when {
             matchesExactOrPhrase(lower, "volume up", "awaz badhao", "sound badhao", "volume badhao") ->
                 return device.adjustVolume("up")
@@ -115,7 +104,6 @@ class UltronCommandEngine(private val context: Context) {
                 return device.sendMediaKey(KeyEvent.KEYCODE_MEDIA_PREVIOUS, "Previous song.")
         }
 
-        // 4. Brightness
         if (lower.contains("brightness")) {
             return when {
                 lower.contains("full") || lower.contains("max") || lower.contains("high") || lower.contains("badhao") ->
@@ -126,7 +114,6 @@ class UltronCommandEngine(private val context: Context) {
             }
         }
 
-        // 5. System Panels & Camera
         if (lower == "wifi" || lower.contains("wifi settings") || lower.contains("wifi on") || lower.contains("wifi off")) {
             return device.openSystemPanel("wifi")
         }
@@ -137,53 +124,45 @@ class UltronCommandEngine(private val context: Context) {
         if (matchesExactOrPhrase(lower, "video record", "video camera", "record video")) return device.openCamera(true)
         if (matchesExactOrPhrase(lower, "camera", "camera kholo", "open camera", "selfie")) return device.openCamera(false)
 
-        // 6. Battery & Exact Local Time
         if (lower.contains("battery")) return device.getBatteryStatus()
         if (matchesExactOrPhrase(lower, "time kya hua", "kitne baje", "what time is it", "current time", "samay batao", "date kya hai")) {
             return device.getCurrentTimeText()
         }
 
-        // 7. Timer & Alarm
-        val timerMatch = Regex("timer.*?(\d+)\s*(?:min|minute|minutes)").find(lower)
-            ?: Regex("(\d+)\s*(?:min|minute|minutes).*?timer").find(lower)
+        val timerMatch = Regex("""timer.*?(\d+)\s*(?:min|minute|minutes)""").find(lower)
+            ?: Regex("""(\d+)\s*(?:min|minute|minutes).*?timer""").find(lower)
         if (timerMatch != null) return device.setTimerMinutes(timerMatch.groupValues[1].toIntOrNull() ?: 1)
 
-        val alarmMatch = Regex("alarm.*?(\d{1,2}):(\d{2})").find(lower)
+        val alarmMatch = Regex("""alarm.*?(\d{1,2}):(\d{2})""").find(lower)
         if (alarmMatch != null) {
             val h = (alarmMatch.groupValues[1].toIntOrNull() ?: 7).coerceIn(0, 23)
             val m = (alarmMatch.groupValues[2].toIntOrNull() ?: 0).coerceIn(0, 59)
             return device.setAlarm(h, m)
         }
 
-        // 8. Navigation (Google Maps)
-        val navMatch = Regex("^(?:navigate to|route to|rasta dikhao)\s+(.+)$").find(lower)
-            ?: Regex("^(.+?)\s+(?:ka rasta dikhao|navigate karo|le chalo)$").find(lower)
+        val navMatch = Regex("""^(?:navigate to|route to|rasta dikhao)\s+(.+)$""").find(lower)
+            ?: Regex("""^(.+?)\s+(?:ka rasta dikhao|navigate karo|le chalo)$""").find(lower)
         if (navMatch != null) return device.navigateToPlace(navMatch.groupValues[1].trim())
 
-        // 9. WhatsApp Message
-        val waMatch = Regex("^whatsapp\s+(\S+)\s+(.+)$", RegexOption.IGNORE_CASE).find(cmd)
-            ?: Regex("^(.+?)\s+ko\s+whatsapp\s+(?:karo|bhejo)\s+(.+)$", RegexOption.IGNORE_CASE).find(cmd)
+        val waMatch = Regex("""^whatsapp\s+(\S+)\s+(.+)$""", RegexOption.IGNORE_CASE).find(cmd)
+            ?: Regex("""^(.+?)\s+ko\s+whatsapp\s+(?:karo|bhejo)\s+(.+)$""", RegexOption.IGNORE_CASE).find(cmd)
         if (waMatch != null) return device.sendWhatsAppMessage(waMatch.groupValues[1].trim(), waMatch.groupValues[2].trim())
 
-        // 10. Phone Call
-        val callMatch = Regex("^(?:call|dial)\s+(.+)$").find(lower)
-            ?: Regex("^(.+?)\s+ko\s+(?:call karo|phone lagao|call lagao)$").find(lower)
+        val callMatch = Regex("""^(?:call|dial)\s+(.+)$""").find(lower)
+            ?: Regex("""^(.+?)\s+ko\s+(?:call karo|phone lagao|call lagao)$""").find(lower)
         if (callMatch != null) return device.callContactOrNumber(callMatch.groupValues[1].trim())
 
-        // 11. Explicit YouTube / Browser Search
-        val ytMatch = Regex("^(?:youtube\s+(?:pe|par|search|play)|play\s+on\s+youtube)\s+(.+)$").find(lower)
-            ?: Regex("^youtube\s+pe\s+(.+?)\s+(?:play karo|chalao|search karo)$").find(lower)
+        val ytMatch = Regex("""^(?:youtube\s+(?:pe|par|search|play)|play\s+on\s+youtube)\s+(.+)$""").find(lower)
+            ?: Regex("""^youtube\s+pe\s+(.+?)\s+(?:play karo|chalao|search karo)$""").find(lower)
         if (ytMatch != null) return device.searchYouTube(ytMatch.groupValues[1].trim())
 
-        val googleBrowserMatch = Regex("^(?:open google for|google browser pe)\s+(.+)$").find(lower)
+        val googleBrowserMatch = Regex("""^(?:open google for|google browser pe)\s+(.+)$""").find(lower)
         if (googleBrowserMatch != null) return device.searchGoogle(googleBrowserMatch.groupValues[1].trim())
 
-        // 12. Open Any Installed App
-        val openMatch = Regex("^(?:open|launch|start)\s+(.+)$").find(lower)
-            ?: Regex("^(.+?)\s+(?:kholo|open karo|chalu karo|start karo|chalao)$").find(lower)
+        val openMatch = Regex("""^(?:open|launch|start)\s+(.+)$""").find(lower)
+            ?: Regex("""^(.+?)\s+(?:kholo|open karo|chalu karo|start karo|chalao)$""").find(lower)
         if (openMatch != null) return device.openAppByName(openMatch.groupValues[1].trim())
 
-        // 13. LIVE GOOGLE SEARCH + GEMINI 2.5 FLASH (Primary World Knowledge & Real-Time Updates)
         if (apiKey.isNotBlank()) {
             val screenText = acc?.readScreenSummary(12).orEmpty()
             val aiResult = GeminiBrain.askWithLiveGoogleSearch(apiKey, cmd, screenText)
@@ -193,10 +172,8 @@ class UltronCommandEngine(private val context: Context) {
             }
         }
 
-        // 14. AUTOMATIC FREE LIVE WORLD KNOWLEDGE FALLBACK (News + Weather + DuckDuckGo + Wikipedia)
         WorldKnowledgeEngine.answerLive(cmd)?.let { return it }
 
-        // 15. Final fallback: open live Google Search results directly
         return device.searchGoogle(cmd)
     }
 

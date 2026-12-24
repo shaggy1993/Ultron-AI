@@ -1,3 +1,4 @@
+```kotlin
 pluginManagement {
     repositories {
         google()
@@ -15,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "UltronAI"
 include(":app")
+```

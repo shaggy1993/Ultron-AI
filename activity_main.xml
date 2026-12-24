@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ultron_bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.18"
+                    android:text="ULTRON AI v3"
+                    android:textColor="@color/ultron_text_primary"
+                    android:textSize="23sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvStatusBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="LIVE WORLD GK • MALE VOICE READY"
+                    android:textColor="@color/ultron_crimson"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnLanguage"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:backgroundTint="@color/ultron_surface_alt"
+                android:text="HINGLISH"
+                android:textColor="@color/ultron_text_primary"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Central Voice Core -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:id="@+id/btnUltronCore"
+                android:layout_width="156dp"
+                android:layout_height="156dp"
+                android:background="@drawable/ultron_core_ring"
+                android:clickable="true"
+                android:focusable="true">
+
+                <TextView
+                    android:id="@+id/tvCoreLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:text="TAP OR SAY
+HEY ULTRON"
+                    android:textColor="@color/ultron_text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvTranscript"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center"
+                android:text="Kuch bhi puchhiye: &quot;Aaj ki news&quot;, &quot;Weather&quot;, &quot;Cricket score&quot; ya phone control!"
+                android:textColor="@color/ultron_text_secondary"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- Hands-Free "Hey Ultron" Wake-Word + Floating Orb Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/ultron_card_bg"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="HANDS-FREE &quot;HEY ULTRON&quot; + ORB"
+                android:textColor="@color/ultron_crimson"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnToggleOverlay"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/ultron_crimson"
+                    android:text="START HEY ULTRON"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnSwitchVoice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="42dp"
+                    android:layout_marginStart="8dp"
+                    android:backgroundTint="@color/ultron_surface_alt"
+                    android:text="MALE VOICE"
+                    android:textColor="@color/ultron_text_primary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvVoiceInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Active Male Voice: Initializing..."
+                android:textColor="@color/ultron_text_secondary"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Live World Knowledge & Google Search Brain Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/ultron_card_bg"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="WORLD KNOWLEDGE &amp; LIVE GOOGLE SEARCH"
+                android:textColor="@color/ultron_crimson"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvBrainMode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Live Mode: Free Web GK + News + Weather (Add free Gemini key for full Google Search AI)"
+                android:textColor="@color/ultron_text_secondary"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/etApiKey"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="10dp"
+                android:background="@color/ultron_bg"
+                android:hint="Paste Gemini API Key for Google Search Grounding"
+                android:inputType="textPassword"
+                android:paddingHorizontal="12dp"
+                android:textColor="@color/ultron_text_primary"
+                android:textColorHint="@color/ultron_text_secondary"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnSaveApiKey"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="@color/ultron_surface_alt"
+                android:text="SAVE KEY"
+                android:textColor="@color/ultron_text_primary"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Permissions & System Access Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/ultron_card_bg"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SYSTEM PERMISSIONS"
+                android:textColor="@color/ultron_crimson"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnPermAccessibility"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="@color/ultron_surface_alt"
+                android:gravity="start|center_vertical"
+                android:text="1. Accessibility Control (Required)"
+                android:textColor="@color/ultron_text_primary"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnPermOverlay"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="@color/ultron_surface_alt"
+                android:gravity="start|center_vertical"
+                android:text="2. Display Over Other Apps"
+                android:textColor="@color/ultron_text_primary"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnPermRuntime"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="@color/ultron_surface_alt"
+                android:gravity="start|center_vertical"
+                android:text="3. Mic, Phone &amp; Contacts Permissions"
+                android:textColor="@color/ultron_text_primary"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnPermWriteSettings"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="@color/ultron_surface_alt"
+                android:gravity="start|center_vertical"
+                android:text="4. Modify System Settings (Brightness)"
+                android:textColor="@color/ultron_text_primary"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- Manual Command / Question Input -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/ultron_card_bg"
+            android:orientation="horizontal"
+            android:padding="12dp">
+
+            <EditText
+                android:id="@+id/etManualCmd"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:background="@color/ultron_bg"
+                android:hint="Ask anything or type command..."
+                android:paddingHorizontal="12dp"
+                android:textColor="@color/ultron_text_primary"
+                android:textColorHint="@color/ultron_text_secondary"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnRunManual"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_marginStart="8dp"
+                android:backgroundTint="@color/ultron_crimson"
+                android:text="ASK"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Live Execution Log -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/ultron_card_bg"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ULTRON LIVE TERMINAL"
+                android:textColor="@color/ultron_crimson"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvLog"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="monospace"
+                android:text="[ULTRON v3] Live World Knowledge &amp; Device Controller online."
+                android:textColor="@color/ultron_text_secondary"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

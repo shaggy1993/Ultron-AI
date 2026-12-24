@@ -1,4 +1,4 @@
-...kotlin
+```kotlin
 
 pluginManagement {
 
@@ -27,4 +27,5 @@ mavenCentral()
 rootProject.name = "UltronAI"
 
 include(":app")
-...
+
+```

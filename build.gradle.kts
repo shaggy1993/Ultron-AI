@@ -1,44 +1,30 @@
-plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android")
+...kotlin
+
+pluginManagement {
+
+repositories {
+
+google()
+
+mavenCentral()
+
+gradlePluginPortal()
+
 }
 
-android {
-    namespace = "com.ultron.ai"
-    compileSdk = 35
+dependencyResolutionManagement {
 
-    defaultConfig {
-        applicationId = "com.ultron.ai"
-        minSdk = 26
-        targetSdk = 35
-        versionCode = 3
-        versionName = "3.0.0"
-    }
+repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJ ECT_REPOS)
 
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
-        }
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    kotlinOptions {
-        jvmTarget = "17"
-    }
 }
 
-dependencies {
-    implementation("androidx.core:core-ktx:1.15.0")
-    implementation("androidx.appcompat:appcompat:1.7.0")
-    implementation("com.google.android.material:material:1.12.0")
-    implementation("androidx.constraintlayout:constraintlayout:2.2.0")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
-}
+repositories {
+
+google()
+
+mavenCentral()
+
+rootProject.name = "UltronAI"
+
+include(":app")
+...

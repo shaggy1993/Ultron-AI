@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">Ultron AI</string>
-    <string name="accessibility_service_label">Ultron AI Phone Controller</string>
-    <string name="accessibility_service_description">Allows Ultron AI to operate your Android device via voice commands: tap buttons, scroll, type text, navigate Home/Back/Recents, lock screen, and take screenshots.</string>
-</resources>

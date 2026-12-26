@@ -254,7 +254,6 @@ class DeviceController(private val context: Context) {
         return if (safeStartActivity(intent)) {
             "$destination ka navigation start."
         } else {
-          } else {
             safeStartActivity(
                 Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/maps/search/?api=1&query=${Uri.encode(destination)}"))
             )

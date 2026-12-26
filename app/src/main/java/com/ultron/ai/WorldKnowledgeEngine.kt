@@ -1,4 +1,3 @@
-```kotlin
 package com.ultron.ai
 
 import android.net.Uri
@@ -258,4 +257,3 @@ object WorldKnowledgeEngine {
         }
     }
 }
-```

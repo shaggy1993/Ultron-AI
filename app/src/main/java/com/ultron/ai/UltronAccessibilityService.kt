@@ -1,4 +1,3 @@
-```kotlin
 package com.ultron.ai
 
 import android.accessibilityservice.AccessibilityService
@@ -181,4 +180,3 @@ class UltronAccessibilityService : AccessibilityService() {
         }
     }
 }
-```

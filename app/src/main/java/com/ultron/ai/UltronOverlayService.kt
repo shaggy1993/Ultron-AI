@@ -1,4 +1,3 @@
-```kotlin
 package com.ultron.ai
 
 import android.annotation.SuppressLint
@@ -240,4 +239,3 @@ private fun startForegroundCompat() {
         serviceScope.cancel()
     }
 }
-```

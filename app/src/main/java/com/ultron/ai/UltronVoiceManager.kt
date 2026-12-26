@@ -1,4 +1,3 @@
-```kotlin
 package com.ultron.ai
 
 import android.content.Context
@@ -288,4 +287,3 @@ class UltronVoiceManager(
         } catch (_: Exception) {}
     }
 }
-```

@@ -1,4 +1,3 @@
-```kotlin
 package com.ultron.ai
 
 import android.content.Context
@@ -260,4 +259,3 @@ class UltronCommandEngine(private val context: Context) {
     private fun matchesExactOrPhrase(input: String, vararg phrases: String): Boolean =
         phrases.any { input == it || input.contains(it) }
 }
-```

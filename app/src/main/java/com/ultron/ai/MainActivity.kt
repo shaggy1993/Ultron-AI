@@ -1,4 +1,3 @@
-```kotlin
 package com.ultron.ai
 
 import android.Manifest
@@ -271,4 +270,3 @@ class MainActivity : AppCompatActivity() {
         uiScope.cancel()
     }
 }
-```

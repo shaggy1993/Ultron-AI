@@ -1,4 +1,3 @@
-```kotlin
 package com.ultron.ai
 
 import android.Manifest
@@ -359,5 +358,4 @@ class DeviceController(private val context: Context) {
             ?: contactCache.entries.firstOrNull { it.key.contains(q) }?.value
     }
 }
-```
               

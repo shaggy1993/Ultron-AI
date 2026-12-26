@@ -1,8 +1,6 @@
-```xml
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ULTRON AI</string>
     <string name="accessibility_service_label">Ultron AI Control</string>
     <string name="accessibility_service_description">Allows Ultron AI to tap buttons, scroll, type text, lock screen, and navigate your phone by voice.</string>
 </resources>
-```
